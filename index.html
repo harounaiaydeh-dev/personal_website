@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haroun Aiaydeh - Portfolio</title>
+    <!-- Using a retro pixel/terminal font -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Outer wrapper for the CRT tube curvature and screen edges -->
+    <div class="crt-tube">
+        
+        <!-- CRT Visual Overlays -->
+        <div class="scanlines"></div>
+        <!-- 3 Tracking lines for the delayed downward roll -->
+        <div class="tracking-line line-1"></div>
+        <div class="tracking-line line-2"></div>
+        <div class="tracking-line line-3"></div>
+        
+        <div class="static-noise"></div>
+        <div class="vignette"></div>
+        <div class="glass-reflection"></div>
+
+        <!-- 1. Intro Sequence: SMPTE Color Bars -->
+        <div id="intro-screen">
+            <div class="smpte-bars">
+                <div class="bar" style="background: #c0c0c0;"></div>
+                <div class="bar" style="background: #c0c000;"></div>
+                <div class="bar" style="background: #00c0c0;"></div>
+                <div class="bar" style="background: #00c000;"></div>
+                <div class="bar" style="background: #c000c0;"></div>
+                <div class="bar" style="background: #c00000;"></div>
+                <div class="bar" style="background: #0000c0;"></div>
+            </div>
+        </div>
+
+        <!-- The White Dot / Line effect layer for TV turn off/on -->
+        <div id="power-effect"></div>
+
+        <!-- 2. Main Site Content (Hidden until TV turns on) -->
+        <div id="main-content">
+            
+            <header>
+                <button type="button" class="logo" id="replay-intro" aria-label="Haroun - replay intro">HAROUN</button>
+                <nav>
+                    <a href="#welcome" class="nav-link active" data-target="welcome">Welcome</a>
+                    <a href="#about" class="nav-link" data-target="about">About</a>
+                    <a href="#portfolio" class="nav-link" data-target="portfolio">Portfolio</a>
+                    <a href="#resume" class="nav-link" data-target="resume">Resume</a>
+                    <a href="#contact" class="nav-link" data-target="contact">Contact</a>
+                </nav>
+            </header>
+
+            <!-- Channel Switching Overlay (Covers entire screen with static) -->
+            <div id="channel-static"></div>
+
+            <main>
+                <!-- Section 1: Welcome -->
+                <section id="welcome" class="page-section active-section">
+                    <div class="hero-text">
+                        <h1 class="flicker-text">WELCOME!</h1>
+                        <h2>I AM HAROUN AIAYDEH</h2>
+                        <h3>Full Stack Developer &amp; Quantitative Analyst</h3>
+                    </div>
+                </section>
+
+                <!-- Section 2: About -->
+                <section id="about" class="page-section">
+                    <h1 class="section-title">About</h1>
+                    <div class="about-container">
+                        <img class="about-photo" src="haroun.jpg" width="276" height="345" alt="Haroun Aiaydeh">
+                        <div class="about-info">
+                            <p>I'm Haroun, a full stack developer and quantitative analyst studying at the University of Toronto. I'm doing a double major in Mathematics and Cognitive Science (Computational Cognition), with a minor in Statistics.</p>
+                            <p>I like problems that don't come with an obvious solution, especially when solving them makes something easier for someone else. I'm happiest when I have the creative freedom to build the answer my own way.</p>
+                            <p>Right now, I'm building a study app based on ideas from cognitive science. The goal is to help people truly understand what they're learning, and to build pathways that help them recall it later.</p>
+                            <p>Before that, I made a Volatility Surface Explorer on my own, and worked with four classmates to build a portfolio tracker and rebalancer for our software design course.</p>
+                            <p>When I'm not studying or coding, I'm playing basketball on U of T's Tri-Campus intramural team.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Portfolio -->
+                <section id="portfolio" class="page-section">
+                    <h1 class="section-title">Portfolio</h1>
+                    <div class="projects">
+                        <article class="project">
+                            <div class="resume-entry-head">
+                                <h2>Volatility Surface Explorer</h2>
+                                <span class="resume-date">Dec 2026</span>
+                            </div>
+                            <p class="resume-sub">Python, NumPy, SciPy, PySide6, SQLite</p>
+                            <p>A desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, after removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds.</p>
+                            <div class="project-shots">
+                                <a href="screenshots/volatility-surface.webp" target="_blank" rel="noopener"><img src="screenshots/volatility-surface.webp" width="1600" height="1013" loading="lazy" alt="Volatility Surface Explorer showing a 3D implied volatility surface beside the smile for one expiry"></a>
+                                <a href="screenshots/volatility-chain.webp" target="_blank" rel="noopener"><img src="screenshots/volatility-chain.webp" width="1600" height="1013" loading="lazy" alt="Volatility Surface Explorer listing the filtered options chain"></a>
+                            </div>
+                            <a class="button" href="https://github.com/harounaiaydeh-dev/volatility-surface-explorer" target="_blank" rel="noopener">View on GitHub</a>
+                        </article>
+                        <article class="project">
+                            <div class="resume-entry-head">
+                                <h2>Portfolio Tracker &amp; Rebalancer</h2>
+                                <span class="resume-date">Nov 2026 - Dec 2026</span>
+                            </div>
+                            <p class="resume-sub">Java, Swing, SQLite, JUnit, Maven</p>
+                            <p>A desktop app for recording trades, comparing returns with a benchmark, and planning how to rebalance. Built in a 5-person team, where I led the account system.</p>
+                            <div class="project-shots">
+                                <a href="screenshots/portfolio-dashboard.webp" target="_blank" rel="noopener"><img src="screenshots/portfolio-dashboard.webp" width="1600" height="1631" loading="lazy" alt="Portfolio Tracker dashboard with total value, asset allocation and holdings"></a>
+                                <a href="screenshots/portfolio-performance.webp" target="_blank" rel="noopener"><img src="screenshots/portfolio-performance.webp" width="1600" height="1631" loading="lazy" alt="Portfolio Tracker comparing portfolio returns with the S&amp;P 500 and inflation"></a>
+                            </div>
+                            <a class="button" href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">View on GitHub</a>
+                        </article>
+                        <p class="projects-note">Screenshots use sample data. Select one to view it full size.</p>
+                    </div>
+                </section>
+
+                <!-- Section 4 & 5: Resume and Contact -->
+                <section id="resume" class="page-section">
+                    <h1 class="section-title">Resume</h1>
+                    <div class="resume">
+                        <div class="resume-contact">
+                            <p>Toronto, ON | <a href="mailto:haroun.aiaydeh@gmail.com">haroun.aiaydeh@gmail.com</a></p>
+                            <p><a href="https://www.linkedin.com/in/haroun-aiaydeh/" target="_blank" rel="noopener">linkedin.com/in/haroun-aiaydeh</a> | <a href="https://github.com/harounaiaydeh-dev" target="_blank" rel="noopener">github.com/harounaiaydeh-dev</a></p>
+                            <a class="button" href="mailto:haroun.aiaydeh@gmail.com?subject=Resume%20request">Email me for my resume</a>
+                        </div>
+
+                        <h2>Education</h2>
+                        <article class="resume-entry">
+                            <div class="resume-entry-head">
+                                <h3>University of Toronto, St. George Campus</h3>
+                                <span class="resume-date">Expected Spring 2029</span>
+                            </div>
+                            <p class="resume-sub">Honours Bachelor of Science</p>
+                            <ul>
+                                <li>Majors: Mathematics, Cognitive Science (Computational Cognition) | Minor: Statistics</li>
+                                <li>Computer science: Software Design, Introduction to Computer Science</li>
+                                <li>Math and statistics: Multivariable Calculus; Linear Algebra I; Ordinary Differential Equations; Probability, Statistics and Data Analysis I</li>
+                            </ul>
+                        </article>
+
+                        <h2>Projects</h2>
+                        <article class="resume-entry">
+                            <div class="resume-entry-head">
+                                <h3>Volatility Surface Explorer</h3>
+                                <span class="resume-date">Dec 2026</span>
+                            </div>
+                            <p class="resume-sub">Python, NumPy, SciPy, PySide6, SQLite | <a href="https://github.com/harounaiaydeh-dev/volatility-surface-explorer" target="_blank" rel="noopener">github.com/harounaiaydeh-dev/volatility-surface-explorer</a></p>
+                            <ul>
+                                <li>Built a desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds.</li>
+                                <li>Implemented Black-Scholes pricing, cross-checked with a 200,000-path Monte Carlo run, and an implied volatility solver (Newton's method with bisection fallback) accurate to 1e-8 in round-trip tests.</li>
+                                <li>Kept the app responsive by loading market data on background threads, and cached it in SQLite so saved data still works offline.</li>
+                                <li>Structured the code with Clean Architecture and 539 passing test cases, including checks that fail if core logic imports interface, database, or network code.</li>
+                            </ul>
+                        </article>
+                        <article class="resume-entry">
+                            <div class="resume-entry-head">
+                                <h3>Portfolio Tracker &amp; Rebalancer</h3>
+                                <span class="resume-date">Nov 2026 - Dec 2026</span>
+                            </div>
+                            <p class="resume-sub">Java, Swing, SQLite, JUnit, Maven | <a href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">github.com/Dev-achu/CSC207_team_project</a></p>
+                            <ul>
+                                <li>Built a Java desktop portfolio tracker in a 5-person team, covering trades, benchmark comparison and rebalancing.</li>
+                                <li>Led the account system: sign-up, login and logout, with salted PBKDF2 password hashing and case-insensitive usernames.</li>
+                                <li>Wrote JUnit tests for the account logic, storage, password hashing and interface.</li>
+                            </ul>
+                        </article>
+                        <article class="resume-entry">
+                            <div class="resume-entry-head">
+                                <h3>Medical Scan Analysis, BOTS2026 Hackathon</h3>
+                                <span class="resume-date">2026</span>
+                            </div>
+                            <p class="resume-sub">Python, Git</p>
+                            <ul>
+                                <li>Wrote the 3D mesh processing and file input/output modules for a tool built to detect vessel branches in NIfTI medical scans, in a 4-person team.</li>
+                            </ul>
+                        </article>
+
+                        <h2>Work Experience</h2>
+                        <article class="resume-entry">
+                            <div class="resume-entry-head">
+                                <h3>Founder, Stellar Auto Detailing</h3>
+                                <span class="resume-date">May 2025 - Sep 2026</span>
+                            </div>
+                            <ul>
+                                <li>Founded and ran a mobile car detailing business that served about 100 clients across the Greater Toronto Area and Hamilton and earned about $10,000 in its first year.</li>
+                                <li>Built a base of about 10 repeat customers on monthly details.</li>
+                            </ul>
+                        </article>
+
+                        <h2>Skills</h2>
+                        <p><strong>Programming:</strong> Python, Java, SQL</p>
+                        <p><strong>Tools and libraries:</strong> NumPy, SciPy, PySide6, SQLite, pytest, JUnit, Maven, Git</p>
+                        <p><strong>Languages:</strong> English, Arabic</p>
+                    </div>
+                </section>
+                <section id="contact" class="page-section">
+                    <h1 class="section-title">Contact</h1>
+                    <div class="contact-info">
+                        <p>Transmit message...</p>
+                        <a class="contact-email" href="mailto:haroun.aiaydeh@gmail.com">haroun.aiaydeh@gmail.com</a>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
