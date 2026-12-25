@@ -6,12 +6,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const navLinks = document.querySelectorAll(".nav-link");
     const sections = document.querySelectorAll(".page-section");
     
+    const replayButton = document.getElementById("replay-intro");
+    const skipButton = document.getElementById("skip-intro");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     // --- 1. INTRO SEQUENCE LOGIC ---
     let introTimers = [];
+
+    // Shows the site. The intro ends here, whether it played through or was skipped.
+    function showSite() {
+        // Hiding the skip button would lose the keyboard's place, so move it to the logo
+        const moveFocus = document.activeElement === skipButton;
+        mainContent.classList.add("visible");
+        introScreen.style.display = "none";
+        if (moveFocus) replayButton.focus();
+        // Add fade in to whichever section is showing first
+        document.querySelector(".page-section.active-section").classList.add("fade-in-content");
+        // Only play the intro by itself once per visit
+        try { sessionStorage.setItem("introSeen", "1"); } catch (e) { /* Storage is blocked */ }
+    }
+
+    function skipIntro() {
+        introTimers.forEach(clearTimeout);
+        powerEffect.style.display = "none";
+        showSite();
+    }
 
     function playIntro() {
         // Reset everything to the starting state, so it can be replayed at any time
         introTimers.forEach(clearTimeout);
+        document.documentElement.classList.remove("no-intro");
         mainContent.classList.remove("visible");
         sections.forEach(sec => sec.classList.remove("fade-in-content"));
         powerEffect.classList.remove("power-off-anim", "power-on-anim");
@@ -32,18 +56,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 powerEffect.classList.add("power-on-anim");
             }, 2300),
 
-            setTimeout(() => {
-                mainContent.classList.add("visible");
-                introScreen.style.display = "none";
-                // Add fade in to whichever section is showing first
-                document.querySelector(".page-section.active-section").classList.add("fade-in-content");
-            }, 2600),
+            setTimeout(showSite, 2600),
 
             setTimeout(() => {
                 powerEffect.style.display = "none";
             }, 3500)
         ];
     }
+
+    // Clicking anywhere, or pressing Escape, also skips
+    introScreen.addEventListener("click", skipIntro);
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !mainContent.classList.contains("visible")) skipIntro();
+    });
 
     // --- 2. CHANNEL SWITCHING (NAVIGATION) LOGIC ---
     let currentId = "welcome";
@@ -84,6 +109,13 @@ document.addEventListener("DOMContentLoaded", () => {
         // Update active state in nav immediately
         setActiveLink(id);
 
+        // Without the static, there is nothing to wait for
+        if (reducedMotion.matches) {
+            mainContent.classList.remove("switching");
+            swapSection(id);
+            return;
+        }
+
         // 1. Blast the heavy static to cover the screen
         mainContent.classList.add("switching");
 
@@ -111,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Clicking the name replays the intro, which ends on the Welcome screen
-    document.getElementById("replay-intro").addEventListener("click", () => {
+    replayButton.addEventListener("click", () => {
         clearTimeout(swapTimer);
         clearTimeout(revealTimer);
         mainContent.classList.remove("switching");
@@ -122,7 +154,11 @@ document.addEventListener("DOMContentLoaded", () => {
             setActiveLink(currentId);
         }
         swapSection(currentId);
+
+        // With reduced motion, the name is just a link to the Welcome screen
+        if (reducedMotion.matches) return;
         playIntro();
+        skipButton.focus({ focusVisible: false });
     });
 
     // Back/forward buttons, and edits to the #section in the address bar
@@ -132,14 +168,14 @@ document.addEventListener("DOMContentLoaded", () => {
     currentId = sectionIdFromUrl();
     setActiveLink(currentId);
     swapSection(currentId);
-    playIntro();
+    if (document.documentElement.classList.contains("no-intro")) skipIntro();
+    else playIntro();
 
     // --- 3. ENLARGED SCREENSHOTS ---
     const lightbox = document.getElementById("lightbox");
     const strip = lightbox.querySelector(".lightbox-strip");
     const caption = lightbox.querySelector(".lightbox-caption");
     const shotLinks = [...document.querySelectorAll(".project-shots a")];
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let currentShot = 0;
     let settleTimer;
     let lastWheel = 0;

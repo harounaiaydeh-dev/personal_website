@@ -4,6 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Haroun Aiaydeh - Portfolio</title>
+    <meta name="description" content="Haroun Aiaydeh is a full stack developer and quantitative analyst studying mathematics and cognitive science at the University of Toronto.">
+
+    <!-- Link previews. These need full addresses, so update them if the site moves -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Haroun Aiaydeh - Portfolio">
+    <meta property="og:description" content="Haroun Aiaydeh is a full stack developer and quantitative analyst studying mathematics and cognitive science at the University of Toronto.">
+    <meta property="og:url" content="https://harounaiaydeh-dev.github.io/personal_website/">
+    <meta property="og:image" content="https://harounaiaydeh-dev.github.io/personal_website/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Haroun Aiaydeh, Full Stack Developer &amp; Quantitative Analyst">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="theme-color" content="#080a0a">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Runs before the page is drawn. Without JavaScript, the "js" class is never added
+         and style.css shows every section on one scrolling page. -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (sessionStorage.getItem("introSeen")) document.documentElement.classList.add("no-intro");
+        } catch (e) { /* Storage is blocked, so the intro just plays each time */ }
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("no-intro");
+    </script>
     <!-- Using a retro pixel/terminal font -->
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -35,6 +61,7 @@
                 <div class="bar" style="background: #c00000;"></div>
                 <div class="bar" style="background: #0000c0;"></div>
             </div>
+            <button type="button" id="skip-intro">Skip intro</button>
         </div>
 
         <!-- The White Dot / Line effect layer for TV turn off/on -->
@@ -61,7 +88,7 @@
                 <!-- Section 1: Welcome -->
                 <section id="welcome" class="page-section active-section">
                     <div class="hero-text">
-                        <h1 class="flicker-text">WELCOME!</h1>
+                        <h1>WELCOME!</h1>
                         <h2>I AM HAROUN AIAYDEH</h2>
                         <h3>Full Stack Developer &amp; Quantitative Analyst</h3>
                     </div>
@@ -217,6 +244,6 @@
         </div>
     </dialog>
 
-    <script src="script.js"></script>
+    <script src="script.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
