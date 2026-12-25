@@ -133,4 +133,100 @@ document.addEventListener("DOMContentLoaded", () => {
     setActiveLink(currentId);
     swapSection(currentId);
     playIntro();
+
+    // --- 3. ENLARGED SCREENSHOTS ---
+    const lightbox = document.getElementById("lightbox");
+    const strip = lightbox.querySelector(".lightbox-strip");
+    const caption = lightbox.querySelector(".lightbox-caption");
+    const shotLinks = [...document.querySelectorAll(".project-shots a")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let currentShot = 0;
+    let settleTimer;
+    let lastWheel = 0;
+
+    function setShot(index) {
+        currentShot = index;
+        const project = shotLinks[index].closest(".project").querySelector("h2").textContent;
+        caption.textContent = `${project} (${index + 1}/${shotLinks.length})`;
+    }
+
+    function goToShot(index, smooth = true) {
+        clearTimeout(settleTimer);
+        // Going past either end wraps around, jumping straight there
+        const wrapped = (index + shotLinks.length) % shotLinks.length;
+        if (wrapped !== index) smooth = false;
+        setShot(wrapped);
+        strip.scrollTo({
+            left: currentShot * strip.clientWidth,
+            behavior: smooth && !reducedMotion.matches ? "smooth" : "instant"
+        });
+    }
+
+    function openLightbox(index) {
+        // Build the full-size pictures the first time they are needed
+        if (!strip.children.length) {
+            shotLinks.forEach(link => {
+                const slide = document.createElement("div");
+                slide.className = "lightbox-slide";
+                const image = document.createElement("img");
+                image.src = link.href;
+                image.alt = link.querySelector("img").alt;
+                slide.append(image);
+                strip.append(slide);
+            });
+        }
+        lightbox.showModal();
+        goToShot(index, false);
+    }
+
+    shotLinks.forEach((link, index) => {
+        link.addEventListener("click", (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            openLightbox(index);
+        });
+    });
+
+    lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.querySelector(".lightbox-prev").addEventListener("click", () => goToShot(currentShot - 1));
+    lightbox.querySelector(".lightbox-next").addEventListener("click", () => goToShot(currentShot + 1));
+
+    // Clicking the empty space around a picture closes the viewer
+    strip.addEventListener("click", (e) => {
+        if (e.target.tagName !== "IMG") lightbox.close();
+    });
+
+    lightbox.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        goToShot(currentShot + (e.key === "ArrowRight" ? 1 : -1));
+    });
+
+    // A mouse wheel moves one picture at a time. Sideways swipes scroll the strip by themselves.
+    lightbox.addEventListener("wheel", (e) => {
+        if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        e.preventDefault();
+        const sinceLast = e.timeStamp - lastWheel;
+        lastWheel = e.timeStamp;
+        // One flick sends many events, so only the first in a burst counts
+        if (sinceLast > 150) goToShot(currentShot + Math.sign(e.deltaY));
+    }, { passive: false });
+
+    // After a swipe, update the caption to match the picture it stopped on
+    strip.addEventListener("scroll", () => {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+            const position = strip.scrollLeft / strip.clientWidth;
+            const nearest = Math.round(position);
+            // Ignore pauses partway between two pictures
+            if (lightbox.open && Math.abs(position - nearest) < 0.02) setShot(nearest);
+        }, 120);
+    });
+
+    window.addEventListener("resize", () => {
+        if (lightbox.open) goToShot(currentShot, false);
+    });
+
+    // The Back button changes section, so don't leave the viewer covering it
+    window.addEventListener("popstate", () => lightbox.close());
 });
