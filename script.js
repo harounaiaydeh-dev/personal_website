@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lightbox = document.getElementById("lightbox");
     const strip = lightbox.querySelector(".lightbox-strip");
     const caption = lightbox.querySelector(".lightbox-caption");
-    const shotLinks = [...document.querySelectorAll(".project-shots a")];
+    let shotLinks = []; // the pictures of the project being viewed
     let currentShot = 0;
     let settleTimer;
     let lastWheel = 0;
@@ -198,28 +198,30 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    function openLightbox(index) {
-        // Build the full-size pictures the first time they are needed
-        if (!strip.children.length) {
-            shotLinks.forEach(link => {
-                const slide = document.createElement("div");
-                slide.className = "lightbox-slide";
-                const image = document.createElement("img");
-                image.src = link.href;
-                image.alt = link.querySelector("img").alt;
-                slide.append(image);
-                strip.append(slide);
-            });
-        }
+    function openLightbox(links, index) {
+        shotLinks = links;
+        strip.replaceChildren(...shotLinks.map(link => {
+            const slide = document.createElement("div");
+            slide.className = "lightbox-slide";
+            const image = document.createElement("img");
+            image.src = link.href;
+            image.alt = link.querySelector("img").alt;
+            slide.append(image);
+            return slide;
+        }));
         lightbox.showModal();
         goToShot(index, false);
     }
 
-    shotLinks.forEach((link, index) => {
-        link.addEventListener("click", (e) => {
-            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-            e.preventDefault();
-            openLightbox(index);
+    // Each project's pictures open in the pop-up as their own set
+    document.querySelectorAll(".project-shots").forEach(group => {
+        const links = [...group.querySelectorAll("a")];
+        links.forEach((link, index) => {
+            link.addEventListener("click", (e) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                openLightbox(links, index);
+            });
         });
     });
 
@@ -227,7 +229,15 @@ document.addEventListener("DOMContentLoaded", () => {
     lightbox.querySelector(".lightbox-prev").addEventListener("click", () => goToShot(currentShot - 1));
     lightbox.querySelector(".lightbox-next").addEventListener("click", () => goToShot(currentShot + 1));
 
-    // Clicking the empty space around a picture closes the viewer
+    // Clicking the page behind the pop-up closes it
+    lightbox.addEventListener("click", (e) => {
+        if (e.target !== lightbox) return;
+        const box = lightbox.getBoundingClientRect();
+        const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+        if (!inside) lightbox.close();
+    });
+
+    // So does clicking the empty space around a picture
     strip.addEventListener("click", (e) => {
         if (e.target.tagName !== "IMG") lightbox.close();
     });

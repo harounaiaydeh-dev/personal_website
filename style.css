@@ -1,3 +1,10 @@
+/* Retro pixel/terminal font, served from this site instead of Google (see fonts/VT323-LICENSE.txt) */
+@font-face {
+    font-family: 'VT323';
+    src: url("fonts/vt323.woff2") format("woff2");
+    font-display: swap;
+}
+
 /* =========================================
    1. EDITABLE PARAMETERS (CSS VARIABLES)
    ========================================= */
@@ -253,6 +260,18 @@ nav a:hover, nav a.active {
     text-shadow: 0 0 10px #fff, 2px 0 1px var(--chromatic-red), -2px 0 1px var(--chromatic-blue);
 }
 
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.5rem;
+    flex-shrink: 0;
+    margin: 0.75rem 0 -1rem;
+    font-size: 1.2rem;
+}
+footer a { padding: 0.25rem 0.5rem; margin: -0.25rem 0; letter-spacing: 1px; text-decoration: underline; text-underline-offset: 3px; text-shadow: none; }
+footer a:hover, footer a.active { color: #fff; }
+
 /* =========================================
    6. PAGE SECTIONS (SPA Logic & Centering)
    ========================================= */
@@ -333,6 +352,12 @@ main {
 .resume li { position: relative; padding-left: 1.5rem; margin-top: 0.4rem; }
 .resume li::before { content: ">"; position: absolute; left: 0.25rem; }
 
+/* Legal */
+.legal { max-width: 46rem; }
+.legal > p:first-child { text-align: center; opacity: 0.8; }
+.legal h2 { margin-top: 2rem; }
+.legal h2 ~ p { margin-top: 0.75rem; }
+
 /* Contact */
 .contact-info p { font-size: 1.5rem; margin-bottom: 1rem; }
 .contact-email {
@@ -367,15 +392,19 @@ main {
 
 /* Enlarged screenshots */
 .lightbox {
-    width: 100vw; height: 100vh; height: 100dvh;
+    width: min(94vw, 1200px);
+    height: 88vh; height: 88dvh;
     max-width: none; max-height: none;
-    border: none;
-    background: rgba(0, 0, 0, 0.94);
+    margin: auto;
+    border: 2px solid var(--text-color);
+    border-radius: 16px;
+    background: var(--bg-color);
+    box-shadow: 0 0 40px rgba(162, 255, 214, 0.35);
     color: var(--text-color);
     overflow: hidden;
 }
 .lightbox[open] { display: flex; flex-direction: column; }
-.lightbox::backdrop { background: #000; }
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.7); }
 .lightbox-strip {
     flex: 1;
     min-height: 0;

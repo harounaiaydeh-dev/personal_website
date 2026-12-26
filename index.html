@@ -30,9 +30,8 @@
         } catch (e) { /* Storage is blocked, so the intro just plays each time */ }
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("no-intro");
     </script>
-    <!-- Using a retro pixel/terminal font -->
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <!-- Raise the ?v= number here and on script.js after changing them, so returning visitors get the new files -->
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -229,7 +228,37 @@
                         <a class="contact-email" href="mailto:haroun.aiaydeh@gmail.com">haroun.aiaydeh@gmail.com</a>
                     </div>
                 </section>
+
+                <!-- Section 6: Legal (linked from the footer) -->
+                <section id="legal" class="page-section">
+                    <h1 class="section-title">Legal &amp; Privacy</h1>
+                    <div class="resume legal">
+                        <p>Last updated: December 25, 2026</p>
+                        <h2>Privacy</h2>
+                        <p>This site doesn't use cookies, analytics or advertising, and it has no accounts or forms. Your browser remembers that you've seen the intro until you close the tab. That note stays on your device.</p>
+                        <p>The company that hosts this site may record technical details, such as your IP address, to run and protect its service.</p>
+                        <p>If you email me, I'll use your address and message only to reply to you. I won't sell them or add you to a mailing list. You can ask me to delete them at any time.</p>
+                        <h2>Not financial advice</h2>
+                        <p>The finance projects shown here are for learning and demonstration. Nothing on this site is financial, investment, legal or tax advice, or an offer to buy or sell anything.</p>
+                        <p>The prices, returns and holdings in the screenshots are made-up sample data. They don't show real accounts or real results.</p>
+                        <h2>Copyright and credits</h2>
+                        <p>&copy; 2026 Haroun Aiaydeh. Please ask before reusing the text, photo or design of this site.</p>
+                        <p>Portfolio Tracker &amp; Rebalancer was built with four classmates, and credit for it belongs to the whole team. The contributors are listed on <a href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">its GitHub page</a>.</p>
+                        <p>The VT323 font is by The VT323 Project Authors, used under the <a href="fonts/VT323-LICENSE.txt">SIL Open Font License</a>.</p>
+                        <h2>Names and trademarks</h2>
+                        <p>Company, product, index and school names belong to their owners and are used only to describe my work and studies. This is a personal site. It isn't affiliated with, sponsored by or endorsed by any of them, including the University of Toronto.</p>
+                        <h2>Using this site</h2>
+                        <p>I try to keep this site accurate, but it's provided as is, without warranties. As far as the law allows, I'm not liable for losses that come from using it. I don't control the other sites it links to and I'm not responsible for them.</p>
+                        <h2>Contact</h2>
+                        <p>For privacy requests, corrections, copyright concerns or trouble using this site, email <a href="mailto:haroun.aiaydeh@gmail.com">haroun.aiaydeh@gmail.com</a>.</p>
+                    </div>
+                </section>
             </main>
+
+            <footer>
+                <span>&copy; 2026 Haroun Aiaydeh</span>
+                <a href="#legal" class="nav-link" data-target="legal">Legal &amp; Privacy</a>
+            </footer>
         </div>
     </div>
 
@@ -244,6 +273,6 @@
         </div>
     </dialog>
 
-    <script src="script.js" onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="script.js?v=2" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
