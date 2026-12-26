@@ -75,6 +75,25 @@ document.addEventListener("DOMContentLoaded", () => {
     let swapTimer;
     let revealTimer;
 
+    // The corner button turns the static and fade between tabs off, and the choice is remembered
+    const transitionButton = document.getElementById("toggle-transitions");
+    let transitionsOff = false;
+    try { transitionsOff = localStorage.getItem("transitionsOff") === "1"; } catch (e) { /* Storage is blocked */ }
+
+    function showTransitionSetting() {
+        transitionButton.textContent = `Transitions: ${transitionsOff ? "Off" : "On"}`;
+    }
+
+    transitionButton.addEventListener("click", () => {
+        transitionsOff = !transitionsOff;
+        showTransitionSetting();
+        try {
+            if (transitionsOff) localStorage.setItem("transitionsOff", "1");
+            else localStorage.removeItem("transitionsOff");
+        } catch (e) { /* Storage is blocked, so the choice lasts until the page closes */ }
+    });
+    showTransitionSetting();
+
     // Reads the section from the URL (e.g. #portfolio), defaulting to Welcome
     function sectionIdFromUrl() {
         const id = window.location.hash.slice(1);
@@ -110,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setActiveLink(id);
 
         // Without the static, there is nothing to wait for
-        if (reducedMotion.matches) {
+        if (reducedMotion.matches || transitionsOff) {
             mainContent.classList.remove("switching");
             swapSection(id);
             return;

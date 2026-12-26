@@ -31,7 +31,7 @@
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("no-intro");
     </script>
     <!-- Raise the ?v= number here and on script.js after changing them, so returning visitors get the new files -->
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -235,7 +235,7 @@
                     <div class="resume legal">
                         <p>Last updated: December 25, 2026</p>
                         <h2>Privacy</h2>
-                        <p>This site doesn't use cookies, analytics or advertising, and it has no accounts or forms. Your browser remembers that you've seen the intro until you close the tab. That note stays on your device.</p>
+                        <p>This site doesn't use cookies, analytics or advertising, and it has no accounts or forms. Your browser remembers that you've seen the intro until you close the tab, and remembers if you turn transitions off. Both stay on your device.</p>
                         <p>The company that hosts this site may record technical details, such as your IP address, to run and protect its service.</p>
                         <p>If you email me, I'll use your address and message only to reply to you. I won't sell them or add you to a mailing list. You can ask me to delete them at any time.</p>
                         <h2>Not financial advice</h2>
@@ -258,6 +258,7 @@
             <footer>
                 <span>&copy; 2026 Haroun Aiaydeh</span>
                 <a href="#legal" class="nav-link" data-target="legal">Legal &amp; Privacy</a>
+                <button type="button" id="toggle-transitions">Transitions: On</button>
             </footer>
         </div>
     </div>
@@ -273,6 +274,6 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=2" onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="script.js?v=3" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
