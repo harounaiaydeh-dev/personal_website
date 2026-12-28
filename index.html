@@ -31,7 +31,7 @@
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("no-intro");
     </script>
     <!-- Raise the ?v= number here and on script.js after changing them, so returning visitors get the new files -->
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -118,10 +118,12 @@
                                 <span class="resume-date">Dec 2026</span>
                             </div>
                             <p class="resume-sub">Python, NumPy, SciPy, PySide6, SQLite</p>
-                            <p>A desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, after removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds.</p>
+                            <p>A desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, after removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds. It also prices options with Black-Scholes or Monte Carlo, and flags prices that contradict each other.</p>
                             <div class="project-shots">
-                                <a href="screenshots/volatility-surface.webp"><img src="screenshots/volatility-surface.webp" width="1600" height="1013" loading="lazy" alt="Volatility Surface Explorer showing a 3D implied volatility surface beside the smile for one expiry"></a>
-                                <a href="screenshots/volatility-chain.webp"><img src="screenshots/volatility-chain.webp" width="1600" height="1013" loading="lazy" alt="Volatility Surface Explorer listing the filtered options chain"></a>
+                                <a href="screenshots/volatility/surface.webp"><img src="screenshots/volatility/surface.webp" width="2000" height="1290" loading="lazy" alt="Volatility Surface Explorer showing a 3D implied volatility surface beside the smile for one expiry"></a>
+                                <a href="screenshots/volatility/chain.webp"><img src="screenshots/volatility/chain.webp" width="2000" height="1290" loading="lazy" alt="Volatility Surface Explorer listing the filtered options chain"></a>
+                                <a href="screenshots/volatility/pricing.webp"><img src="screenshots/volatility/pricing.webp" width="2000" height="1290" loading="lazy" alt="Volatility Surface Explorer showing an option&#39;s price and Greeks beside the pricing form"></a>
+                                <a href="screenshots/volatility/arbitrage.webp"><img src="screenshots/volatility/arbitrage.webp" width="2000" height="1290" loading="lazy" alt="Volatility Surface Explorer listing three option prices that contradict each other"></a>
                             </div>
                             <a class="button" href="https://github.com/harounaiaydeh-dev/volatility-surface-explorer" target="_blank" rel="noopener">View on GitHub</a>
                         </article>
@@ -131,12 +133,15 @@
                                 <span class="resume-date">Nov 2026 - Dec 2026</span>
                             </div>
                             <p class="resume-sub">Java, Swing, SQLite, JUnit, Maven</p>
-                            <p>A desktop app for recording trades, comparing returns with a benchmark, and planning how to rebalance. Built in a 5-person team, where I led the account system.</p>
+                            <p>A desktop app for recording trades, comparing returns with a benchmark, and planning how to rebalance. Built in a 5-person team, where I led the account system. I then forked it to redesign the interface and add a portfolio value chart.</p>
                             <div class="project-shots">
-                                <a href="screenshots/portfolio-dashboard.webp"><img src="screenshots/portfolio-dashboard.webp" width="1600" height="1631" loading="lazy" alt="Portfolio Tracker dashboard with total value, asset allocation and holdings"></a>
-                                <a href="screenshots/portfolio-performance.webp"><img src="screenshots/portfolio-performance.webp" width="1600" height="1631" loading="lazy" alt="Portfolio Tracker comparing portfolio returns with the S&amp;P 500 and inflation"></a>
+                                <a href="screenshots/portfolio/dashboard.webp"><img src="screenshots/portfolio/dashboard.webp" width="2000" height="1294" loading="lazy" alt="Portfolio Tracker dashboard with a value chart, asset allocation and holdings"></a>
+                                <a href="screenshots/portfolio/performance.webp"><img src="screenshots/portfolio/performance.webp" width="2000" height="1294" loading="lazy" alt="Portfolio Tracker comparing portfolio returns with the S&amp;P 500 and inflation"></a>
+                                <a href="screenshots/portfolio/rebalance.webp"><img src="screenshots/portfolio/rebalance.webp" width="2000" height="1294" loading="lazy" alt="Portfolio Tracker showing how far each asset class is from its target"></a>
+                                <a href="screenshots/portfolio/lookup.webp"><img src="screenshots/portfolio/lookup.webp" width="2000" height="1294" loading="lazy" alt="Portfolio Tracker showing a stock&#39;s price history"></a>
+                                <a href="screenshots/portfolio/login.webp"><img src="screenshots/portfolio/login.webp" width="2000" height="1294" loading="lazy" alt="Portfolio Tracker login screen"></a>
                             </div>
-                            <a class="button" href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">View on GitHub</a>
+                            <a class="button" href="https://github.com/harounaiaydeh-dev/CSC207_team_project" target="_blank" rel="noopener">View on GitHub</a>
                         </article>
                         <p class="projects-note">Screenshots use sample data. Select one to enlarge it.</p>
                     </div>
@@ -243,7 +248,7 @@
                         <p>The prices, returns and holdings in the screenshots are made-up sample data. They don't show real accounts or real results.</p>
                         <h2>Copyright and credits</h2>
                         <p>&copy; 2026 Haroun Aiaydeh. Please ask before reusing the text, photo or design of this site.</p>
-                        <p>Portfolio Tracker &amp; Rebalancer was built with four classmates, and credit for it belongs to the whole team. The contributors are listed on <a href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">its GitHub page</a>.</p>
+                        <p>Portfolio Tracker &amp; Rebalancer was built with four classmates, and credit for it belongs to the whole team. The contributors are listed on <a href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">its GitHub page</a>. The screenshots show my own fork of it, with a redesigned interface.</p>
                         <p>The VT323 font is by The VT323 Project Authors, used under the <a href="fonts/VT323-LICENSE.txt">SIL Open Font License</a>.</p>
                         <h2>Names and trademarks</h2>
                         <p>Company, product, index and school names belong to their owners and are used only to describe my work and studies. This is a personal site. It isn't affiliated with, sponsored by or endorsed by any of them, including the University of Toronto.</p>

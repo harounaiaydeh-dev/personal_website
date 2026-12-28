@@ -404,6 +404,8 @@ main {
 .project .resume-sub { margin-bottom: 0.75rem; }
 .project-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
 .project-shots a { display: block; }
+/* With an odd number of pictures, the first one fills a row so there is no gap */
+.project-shots a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .project-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--text-color); transition: box-shadow 0.2s; }
 .project-shots a:hover img { box-shadow: 0 0 12px var(--text-glow); }
 .projects-note { margin-top: 2.5rem; text-align: center; opacity: 0.8; }
