@@ -31,7 +31,7 @@
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("no-intro");
     </script>
     <!-- Raise the ?v= number here and on script.js after changing them, so returning visitors get the new files -->
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -90,6 +90,10 @@
                         <h1>WELCOME!</h1>
                         <h2>I AM HAROUN AIAYDEH</h2>
                         <h3>Full Stack Developer &amp; Quantitative Analyst</h3>
+                        <div class="hero-actions">
+                            <a href="#portfolio" class="nav-link button" data-target="portfolio">See my projects</a>
+                            <a href="#contact" class="nav-link button" data-target="contact">Contact me</a>
+                        </div>
                     </div>
                 </section>
 
@@ -152,8 +156,10 @@
                     <h1 class="section-title">Resume</h1>
                     <div class="resume">
                         <div class="resume-contact">
-                            <p>Toronto, ON | <a href="mailto:haroun.aiaydeh@gmail.com">haroun.aiaydeh@gmail.com</a></p>
-                            <p><a href="https://www.linkedin.com/in/haroun-aiaydeh/" target="_blank" rel="noopener">linkedin.com/in/haroun-aiaydeh</a> | <a href="https://github.com/harounaiaydeh-dev" target="_blank" rel="noopener">github.com/harounaiaydeh-dev</a></p>
+                            <p>Toronto, ON</p>
+                            <p><a href="mailto:haroun.aiaydeh@gmail.com">haroun.aiaydeh@gmail.com</a></p>
+                            <p><a href="https://www.linkedin.com/in/haroun-aiaydeh/" target="_blank" rel="noopener">linkedin.com/in/haroun-aiaydeh</a></p>
+                            <p><a href="https://github.com/harounaiaydeh-dev" target="_blank" rel="noopener">github.com/harounaiaydeh-dev</a></p>
                             <a class="button" href="mailto:haroun.aiaydeh@gmail.com?subject=Resume%20request">Email me for my resume</a>
                         </div>
 
@@ -177,7 +183,8 @@
                                 <h3>Volatility Surface Explorer</h3>
                                 <span class="resume-date">Dec 2026</span>
                             </div>
-                            <p class="resume-sub">Python, NumPy, SciPy, PySide6, SQLite | <a href="https://github.com/harounaiaydeh-dev/volatility-surface-explorer" target="_blank" rel="noopener">github.com/harounaiaydeh-dev/volatility-surface-explorer</a></p>
+                            <p class="resume-sub">Python, NumPy, SciPy, PySide6, SQLite</p>
+                            <p class="resume-sub"><a href="https://github.com/harounaiaydeh-dev/volatility-surface-explorer" target="_blank" rel="noopener">github.com/harounaiaydeh-dev/volatility-surface-explorer</a></p>
                             <ul>
                                 <li>Built a desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds.</li>
                                 <li>Implemented Black-Scholes pricing, cross-checked with a 200,000-path Monte Carlo run, and an implied volatility solver (Newton's method with bisection fallback) accurate to 1e-8 in round-trip tests.</li>
@@ -190,7 +197,8 @@
                                 <h3>Portfolio Tracker &amp; Rebalancer</h3>
                                 <span class="resume-date">Nov 2026 - Dec 2026</span>
                             </div>
-                            <p class="resume-sub">Java, Swing, SQLite, JUnit, Maven | <a href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">github.com/Dev-achu/CSC207_team_project</a></p>
+                            <p class="resume-sub">Java, Swing, SQLite, JUnit, Maven</p>
+                            <p class="resume-sub"><a href="https://github.com/Dev-achu/CSC207_team_project" target="_blank" rel="noopener">github.com/Dev-achu/CSC207_team_project</a></p>
                             <ul>
                                 <li>Built a Java desktop portfolio tracker in a 5-person team, covering trades, benchmark comparison and rebalancing.</li>
                                 <li>Led the account system: sign-up, login and logout, with salted PBKDF2 password hashing and case-insensitive usernames.</li>
