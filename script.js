@@ -232,14 +232,98 @@ document.addEventListener("DOMContentLoaded", () => {
         goToShot(index, false);
     }
 
-    // Each project's pictures open in the pop-up as their own set
+    // --- 4. PROJECT SLIDERS ---
+    function makeButton(className, label, text = "") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = className;
+        button.setAttribute("aria-label", label);
+        button.textContent = text;
+        return button;
+    }
+
+    // Turns a project's pictures into a slider. Returns a function that shows one of them.
+    function makeSlider(group, links) {
+        const slider = document.createElement("div");
+        slider.className = "slider";
+        slider.setAttribute("role", "group");
+        slider.setAttribute("aria-label", `${group.closest(".project").querySelector("h2").textContent} screenshots`);
+        group.before(slider);
+
+        const bar = document.createElement("div");
+        bar.className = "slider-bar";
+        const previous = makeButton("slider-arrow slider-previous", "Previous picture", "<");
+        const next = makeButton("slider-arrow slider-next", "Next picture", ">");
+        const dots = links.map((link, index) => makeButton("slider-dot", `Picture ${index + 1} of ${links.length}`));
+        const dotRow = document.createElement("div");
+        dotRow.append(...dots);
+        bar.append(previous, dotRow, next);
+        slider.append(group, bar);
+
+        let current = 0;
+        function show(index) {
+            const count = links.length;
+            const hadFocus = links.includes(document.activeElement);
+            current = (index + count) % count;
+            links.forEach((link, i) => {
+                const steps = (i - current + count) % count;
+                const place = { 0: "current", 1: "next", [count - 1]: "previous" }[steps];
+                if (place) link.dataset.place = place;
+                else delete link.dataset.place;
+                // Only the front picture is for the keyboard and screen readers. The buttons reach the rest.
+                link.tabIndex = i === current ? 0 : -1;
+                link.setAttribute("aria-hidden", i !== current);
+                if (i === current) dots[i].setAttribute("aria-current", "true");
+                else dots[i].removeAttribute("aria-current");
+            });
+            if (hadFocus) links[current].focus({ preventScroll: true });
+        }
+
+        previous.addEventListener("click", () => show(current - 1));
+        next.addEventListener("click", () => show(current + 1));
+        dots.forEach((dot, index) => dot.addEventListener("click", () => show(index)));
+        slider.addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            show(current + (e.key === "ArrowRight" ? 1 : -1));
+        });
+
+        // Swiping sideways. Up and down still scrolls the page.
+        let startX = null;
+        group.addEventListener("touchstart", (e) => {
+            startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+        }, { passive: true });
+        group.addEventListener("touchend", (e) => {
+            if (startX === null) return;
+            const moved = e.changedTouches[0].clientX - startX;
+            startX = null;
+            if (Math.abs(moved) > 40) show(current + (moved < 0 ? 1 : -1));
+        });
+        group.addEventListener("touchcancel", () => { startX = null; });
+
+        show(0);
+        return show;
+    }
+
+    // The front picture opens in the pop-up, with the rest of its project
     document.querySelectorAll(".project-shots").forEach(group => {
         const links = [...group.querySelectorAll("a")];
+        const show = makeSlider(group, links);
+
+        // Leave the slider on the picture the pop-up was closed on
+        lightbox.addEventListener("close", () => {
+            if (shotLinks !== links) return;
+            show(currentShot);
+            links[currentShot].focus({ preventScroll: true });
+        });
+
         links.forEach((link, index) => {
             link.addEventListener("click", (e) => {
                 if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                openLightbox(links, index);
+                // A picture at the side comes to the front first
+                if (link.dataset.place === "current") openLightbox(links, index);
+                else show(index);
             });
         });
     });

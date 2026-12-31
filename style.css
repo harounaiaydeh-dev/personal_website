@@ -427,6 +427,37 @@ main {
 .project-shots a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .project-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .project-shots a:hover img { outline: 2px solid var(--bright); }
+/* The slider script.js makes of each project's pictures. Without JavaScript they stay in the grid above. */
+.slider { position: relative; margin-top: 1.25rem; }
+.slider .project-shots { justify-items: center; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; touch-action: pan-y; }
+/* Every picture shares one spot. The current one is in front, with its neighbours showing on each side. */
+.slider .project-shots a {
+    --side: 38%;
+    --size: 0.75;
+    grid-area: 1 / 1;
+    width: 66%;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s, visibility 0.45s;
+}
+.slider .project-shots a[data-place] { visibility: visible; opacity: 1; }
+.slider .project-shots a[data-place="current"] { z-index: 2; transform: none; }
+.slider .project-shots a[data-place="previous"] { transform: translateX(calc(-1 * var(--side))) scale(var(--size)); }
+.slider .project-shots a[data-place="next"] { transform: translateX(var(--side)) scale(var(--size)); }
+.slider .project-shots img { transition: filter 0.45s; }
+.slider .project-shots a:not([data-place="current"]) img { filter: brightness(0.45); }
+.slider .project-shots a:not([data-place="current"]):hover img { filter: brightness(0.7); }
+.slider-bar { display: flex; align-items: center; justify-content: center; margin-top: 0.75rem; }
+.slider-arrow { position: absolute; z-index: 3; top: calc(50% - 2.6rem); }
+.slider-previous { left: calc(17% - 1.5rem); }
+.slider-next { right: calc(17% - 1.5rem); }
+.slider-dot { width: 1.75rem; height: 1.75rem; padding: 0.5rem; background: none; border: none; cursor: pointer; }
+.slider-dot::before { content: ""; display: block; height: 100%; border: 2px solid var(--text-color); }
+.slider-dot:hover::before { border-color: var(--link); }
+.slider-dot[aria-current]::before { background: var(--text-color); }
+.slider-dot:focus-visible { outline: 2px solid var(--bright); outline-offset: 0; }
+
 .projects-note { margin-top: 2.5rem; color: var(--muted); }
 
 /* Enlarged screenshots */
@@ -465,7 +496,7 @@ main {
 .lightbox-slide img { max-width: 100%; max-height: 100%; border: 1px solid var(--text-color); }
 .lightbox-bar { display: flex; align-items: center; justify-content: center; gap: 1.5rem; padding: 0.5rem 1rem 1rem; }
 .lightbox-caption { min-width: 0; font-size: 1.3rem; text-align: center; letter-spacing: 1px; }
-.lightbox button {
+.lightbox button, .slider-arrow {
     flex-shrink: 0;
     width: 3rem; height: 3rem;
     font: 2rem var(--font-main);
@@ -474,8 +505,8 @@ main {
     border: 1px solid var(--text-color);
     cursor: pointer;
 }
-.lightbox button:hover { color: #000; background: var(--text-color); }
-.lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.lightbox button:hover, .slider-arrow:hover { color: #000; background: var(--text-color); }
+.lightbox button:focus-visible, .slider-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .lightbox-close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; }
 
 /* =========================================
@@ -531,6 +562,10 @@ main {
     .about-container { flex-direction: column; gap: 1.5rem; }
     .about-photo { width: 220px; }
     .project-shots { grid-template-columns: minmax(0, 1fr); }
+    /* A bigger picture, with the arrows moved below it beside the dots */
+    .slider .project-shots a { --side: 19%; --size: 0.8; width: 84%; }
+    .slider-bar { justify-content: space-between; }
+    .slider-arrow { position: static; }
 }
 
 @media (max-width: 480px) {
