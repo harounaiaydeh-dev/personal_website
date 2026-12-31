@@ -122,7 +122,7 @@
                                 <span class="resume-date">Dec 2026</span>
                             </div>
                             <p class="resume-sub">Python, NumPy, SciPy, PySide6, SQLite</p>
-                            <p>A desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, after removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds. It also prices options with Black-Scholes or Monte Carlo, and flags prices that contradict each other.</p>
+                            <p>A desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, after removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds. It also prices options with Black-Scholes, Monte Carlo or a binomial tree for American options, charts the price range that options expect by each date, and flags prices that contradict each other. An AI model that runs on your own computer can explain each screen.</p>
                             <div class="project-shots">
                                 <a href="screenshots/volatility/surface.webp"><img src="screenshots/volatility/surface.webp" width="2000" height="1290" loading="lazy" alt="Volatility Surface Explorer showing a 3D implied volatility surface, the smiles of two expiries and the expected price range"></a>
                                 <a href="screenshots/volatility/chain.webp"><img src="screenshots/volatility/chain.webp" width="2000" height="1290" loading="lazy" alt="Volatility Surface Explorer comparing the calls and puts traded at each strike"></a>
@@ -187,9 +187,10 @@
                             <p class="resume-sub"><a href="https://github.com/harounaiaydeh-dev/volatility-surface-explorer" target="_blank" rel="noopener">github.com/harounaiaydeh-dev/volatility-surface-explorer</a></p>
                             <ul>
                                 <li>Built a desktop app that turns a ticker's options chain into an interactive 3D implied volatility surface, removing quotes that are illiquid, have wide spreads, or fall outside no-arbitrage bounds.</li>
-                                <li>Implemented Black-Scholes pricing, cross-checked with a 200,000-path Monte Carlo run, and an implied volatility solver (Newton's method with bisection fallback) accurate to 1e-8 in round-trip tests.</li>
+                                <li>Implemented Black-Scholes, Monte Carlo and American binomial tree pricing, and a bisection solver for the implied volatility of American options, accurate to 1e-7 in round-trip tests.</li>
+                                <li>Added checks that find option prices that contradict each other, and an explanation panel that answers questions with an AI model running locally.</li>
                                 <li>Kept the app responsive by loading market data on background threads, and cached it in SQLite so saved data still works offline.</li>
-                                <li>Structured the code with Clean Architecture and 539 passing test cases, including checks that fail if core logic imports interface, database, or network code.</li>
+                                <li>Structured the code with Clean Architecture and over 1,600 passing test cases, including checks that fail if core logic imports interface, database, or network code.</li>
                             </ul>
                         </article>
                         <article class="resume-entry">
